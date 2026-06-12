@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShare Pro - Enterprise File Transfer</title>
+    <style>
+ /* ===================== RESET ===================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+
+/* ===================== BODY background ===================== */
+body { font-family: 'Inter', system-ui, sans-serif; background: #fbf9f9; color: #dfe8df; min-height: 100vh; display: flex; flex-direction: column; }
+
+
+/* ===================== NAVBAR upar ka line ===================== */
+.navbar { background: rgba(30, 30, 30, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid #333; padding: 0 2rem; position: relative; z-index: 100; }
+
+.nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+
+.nav-brand { display: flex; align-items: center; gap: 12px; }
+
+.nav-logo { width: 40px; height: 40px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; color: white; }
+
+.nav-title { font-size: 1.4rem; font-weight: 700; color: #fff; }
+
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+
+.nav-link { color: #999; text-decoration: none; font-weight: 500; transition: color 0.3s ease; position: relative; }
+
+.nav-link:hover { color: #3b82f6; }
+
+.nav-link.active::after { content: ''; position: absolute; bottom: -8px; left: 0; right: 0; height: 2px; background: #3b82f6; border-radius: 2px; }
+
+.nav-status { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.2); border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px rgba(34, 197, 94, 0.4); animation: pulse 2s infinite; }
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+
+/* ===================== MAIN CONTENT secure section ===================== */
+.main-content { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; position: relative; z-index: 1; }
+
+.container { background: rgba(192, 249, 192, 0.959); border: 1px solid #333; border-radius: 20px; padding: 40px; width: 100%; max-width: 600px; text-align: center; backdrop-filter: blur(20px); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8); }
+
+
+/* ===================== HEADER likha hua secure ===================== */
+.header { margin-bottom: 36px; position: relative; }
+
+.enterprise-badge { position: absolute; top: -15px; right: -10px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; padding: 4px 12px; border-radius: 16px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); }
+
+h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 12px; color: #faf8f8; letter-spacing: -0.02em; }
+
+.subtitle { color: #0a0808; font-size: 1.1rem; font-weight: 500; margin-bottom: 8px; }
+
+.version { color: #010101; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 12px; }
+
+
+/* ===================== SECTIONS ===================== */
+.section { margin: 32px 0; padding: 28px; background: rgba(195, 234, 234, 0.876); border-radius: 16px; border: 1px solid #333; backdrop-filter: blur(10px); transition: all 0.3s ease; }
+
+.section:hover { border-color: #3b82f6; transform: translateY(-2px); }
+
+.section h2 { color: #0e0d0d; margin-bottom: 20px; font-size: 1.3rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+.section-icon { width: 20px; height: 20px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+
+/* ===================== INPUT FIELDS ===================== */
+.file-input, .token-input { width: 100%; padding: 14px 18px; margin: 14px 0; background: rgba(193, 220, 244, 0.959); border: 2px solid #333; border-radius: 12px; color: #fef6f6; font-size: 15px; font-weight: 500; outline: none; transition: all 0.3s ease; }
+
+.file-input { cursor: pointer; }
+
+.token-input { text-align: center; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+
+.file-input:hover, .token-input:hover { background: rgba(193, 220, 244, 0.959); border-color: #3b82f6; }
+
+.file-input:focus, .token-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+
+.token-input::placeholder { color: #0c0b0b; text-transform: none; letter-spacing: normal; font-weight: 400; }
+
+
+/* ===================== BUTTONS ===================== */
+.btn { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; padding: 14px 28px; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin: 14px 0; min-width: 140px; position: relative; overflow: hidden; }
+
+.btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent); transition: left 0.5s ease; }
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4); }
+
+.btn:hover::before { left: 100%; }
+
+.btn:active { transform: translateY(0); }
+
+.btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+
+/* ===================== RESULTS & STATUS ===================== */
+.result { margin: 20px 0; padding: 18px; background: rgba(0, 0, 0, 0.7); border-radius: 12px; border: 1px solid #333; word-break: break-all; backdrop-filter: blur(10px); }
+
+.token-display { font-size: 1.8rem; font-weight: 700; color: #3b82f6; letter-spacing: 3px; margin: 16px 0; }
+
+.filename { color: #fff; font-size: 1rem; font-weight: 500; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+.error { color: #ef4444; font-weight: 600; margin: 10px 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+.success { color: #22c55e; font-weight: 600; margin: 10px 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+.status-indicator { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; }
+
+.status-success { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.4); }
+
+.status-error { background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.4); }
+
+
+/* ===================== DIVIDER ===================== */
+.divider { height: 1px; background: linear-gradient(90deg, transparent, #333, transparent); margin: 32px 0; position: relative; }
+
+.divider::before { content: ''; position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #3b82f6; border-radius: 50%; }
+
+
+/* ===================== LOADING EFFECT ===================== */
+.loading::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent); animation: shimmer 1.5s infinite; }
+
+@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+
+/* ===================== FOOTER ===================== */
+.footer { background: rgba(20, 20, 20, 0.95); backdrop-filter: blur(20px); border-top: 1px solid #333; padding: 2rem 0; position: relative; z-index: 100; }
+
+.footer-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+.footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+
+.footer-section h3 { color: #fff; font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; }
+
+.footer-section ul { list-style: none; }
+
+.footer-section li { margin-bottom: 0.5rem; }
+
+.footer-section a { color: #999; text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
+
+.footer-section a:hover { color: #3b82f6; }
+
+.footer-bottom { border-top: 1px solid #333; padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+.footer-copyright { color: #666; font-size: 0.85rem; }
+
+.footer-links { display: flex; gap: 1.5rem; }
+
+.footer-links a { color: #999; text-decoration: none; font-size: 0.85rem; transition: color 0.3s ease; }
+
+.footer-links a:hover { color: #3b82f6; }
+
+.social-links { display: flex; gap: 1rem; }
+
+.social-link { width: 36px; height: 36px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #999; text-decoration: none; transition: all 0.3s ease; font-size: 16px; }
+
+.social-link:hover { background: rgba(59, 130, 246, 0.2); color: #3b82f6; transform: translateY(-2px); }
+
+
+/* ===================== DRAG & DROP ===================== */
+.drag-drop-zone { border: 2px dashed #100f0f; border-radius: 12px; padding: 40px 20px; margin: 14px 0; background: rgba(193, 220, 244, 0.959); transition: all 0.3s ease; text-align: center; cursor: pointer; position: relative; }
+
+.drag-drop-zone.dragover { border-color: #3b82f6; background: rgba(230, 246, 59, 0.886); transform: scale(1.02); }
+
+.drag-drop-zone .upload-icon { font-size: 48px; color: #3b82f6; margin-bottom: 16px; }
+
+.drag-drop-zone .upload-text { color: #030303; font-size: 16px; margin-bottom: 8px; }
+
+.drag-drop-zone .upload-subtext { color: #030303; font-size: 14px; }
+
+.file-input-hidden { display: none; }
+
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) { 
+    .nav-links { display: none; } 
+    .container { padding: 28px 20px; margin: 16px; } 
+    h1 { font-size: 2rem; } 
+    .section { padding: 20px; } 
+    .enterprise-badge { position: static; margin-bottom: 16px; display: inline-block; } 
+    .footer-bottom { flex-direction: column; text-align: center; } 
+    .footer-content { grid-template-columns: 1fr; text-align: center; } 
+}
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="nav-logo">SS</div>
+                <div class="nav-title">SecureShare Pro</div>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Transfer</a>
+                <a href="/screensharing" class="nav-link">Screen Sharing</a>
+                <a href="#" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link">Analytics</a>
+                <a href="#" class="nav-link">Settings</a>
+            </div>
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="header">
+                <div class="enterprise-badge">ENTERPRISE</div>
+                <h1>SecureShare Pro</h1>
+                <div class="subtitle">Enterprise File Transfer Platform</div>
+                <div class="version">
+                    <span>v2.1.0</span>
+                    <span>•</span>
+                    <span>Secure</span>
+                    <span>•</span>
+                    <span>Encrypted</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>
+                    <div class="section-icon">📤</div>
+                    Upload Document
+                </h2>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="drag-drop-zone" id="dragDropZone">
+                        <div class="upload-icon">📁</div>
+                        <div class="upload-text">Drag & drop files here or click to browse</div>
+                        <div class="upload-subtext">Maximum file size: 100MB</div>
+                    </div>
+                    <input type="file" id="fileInput" class="file-input-hidden" required>
+                    <button type="submit" class="btn">Secure Upload</button>
+                </form>
+                <div id="uploadResult"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section">
+                <h2>
+                    <div class="section-icon">📥</div>
+                    Access Document
+                </h2>
+                <form id="downloadForm">
+                    <input type="text" id="tokenInput" class="token-input" placeholder="Enter Access Token" required>
+                    <button type="submit" class="btn">Retrieve File</button>
+                </form>
+                <div id="downloadResult"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Product</h3>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">📧</a>
+                        <a href="#" class="social-link">📱</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    © 2024 SecureShare Pro. All rights reserved.
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const dragDropZone = document.getElementById('dragDropZone');
+        const fileInput = document.getElementById('fileInput');
+        const uploadResult = document.getElementById('uploadResult');
+        const downloadResult = document.getElementById('downloadResult');
+
+        // Drag and drop functionality
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dragDropZone.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dragDropZone.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dragDropZone.addEventListener(eventName, unhighlight, false);
+        });
+
+        dragDropZone.addEventListener('drop', handleDrop, false);
+        dragDropZone.addEventListener('click', () => fileInput.click());
+
+        function preventDefaults(e) { e.preventDefault(); e.stopPropagation(); }
+        function highlight() { dragDropZone.classList.add('dragover'); }
+        function unhighlight() { dragDropZone.classList.remove('dragover'); }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            fileInput.files = files;
+            updateDropZoneText(files[0]);
+        }
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) updateDropZoneText(e.target.files[0]);
+        });
+
+        function updateDropZoneText(file) {
+            dragDropZone.innerHTML = `
+                <div class="upload-icon">📄</div>
+                <div class="upload-text">${file.name}</div>
+                <div class="upload-subtext">Size: ${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+            `;
+        }
+
+        // Upload form
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button');
+            
+            if (!fileInput.files[0]) {
+                uploadResult.innerHTML = '<div class="error"><span class="status-indicator status-error"></span>Please select a file</div>';
+                return;
+            }
+
+            submitBtn.classList.add('loading');
+            submitBtn.textContent = 'Uploading...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    uploadResult.innerHTML = `
+                        <div class="result">
+                            <div class="success">
+                                <span class="status-indicator status-success"></span>
+                                Upload completed successfully
+                            </div>
+                            <div class="filename">📄 ${result.filename}</div>
+                            <div class="token-display">${result.token}</div>
+                            <div style="color: #666; font-size: 0.85rem; margin-top: 10px;">
+                                Share this access token to enable secure file retrieval
+                            </div>
+                        </div>
+                    `;
+                    fileInput.value = '';
+                    dragDropZone.innerHTML = `
+                        <div class="upload-icon">📁</div>
+                        <div class="upload-text">Drag & drop files here or click to browse</div>
+                        <div class="upload-subtext">Maximum file size: 100MB</div>
+                    `;
+                } else {
+                    uploadResult.innerHTML = `<div class="error"><span class="status-indicator status-error"></span>${result.error}</div>`;
+                }
+            } catch (error) {
+                uploadResult.innerHTML = '<div class="error"><span class="status-indicator status-error"></span>Upload failed - Please try again</div>';
+            } finally {
+                submitBtn.classList.remove('loading');
+                submitBtn.textContent = 'Secure Upload';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Download form
+        document.getElementById('downloadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const tokenInput = document.getElementById('tokenInput');
+            const submitBtn = e.target.querySelector('button');
+            const token = tokenInput.value.trim().toUpperCase();
+            
+            if (!token) {
+                downloadResult.innerHTML = '<div class="error"><span class="status-indicator status-error"></span>Please enter an access token</div>';
+                return;
+            }
+
+            submitBtn.classList.add('loading');
+            submitBtn.textContent = 'Verifying...';
+            submitBtn.disabled = true;
+
+            try {
+                const formData = new FormData();
+                formData.append('token', token);
+                
+                const response = await fetch('/access', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    window.location.href = `/download/${token}`;
+                    downloadResult.innerHTML = '<div class="success"><span class="status-indicator status-success"></span>Access granted - Initiating download...</div>';
+                } else {
+                    downloadResult.innerHTML = '<div class="error"><span class="status-indicator status-error"></span>Invalid access token</div>';
+                }
+            } catch (error) {
+                downloadResult.innerHTML = '<div class="error"><span class="status-indicator status-error"></span>Access verification failed</div>';
+            } finally {
+                submitBtn.classList.remove('loading');
+                submitBtn.textContent = 'Retrieve File';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Auto-uppercase token input
+        document.getElementById('tokenInput').addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase();
+        });
+    </script>
+</body>
+</html>

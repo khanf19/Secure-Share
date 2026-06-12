@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen Share - SecureShare Pro</title>
+    <style>
+/* ===================== RESET ===================== */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+
+/* ===================== BODY ===================== */
+body { 
+    font-family: 'Inter', system-ui, sans-serif; 
+    background: #f7f5f5; 
+    color: #0c0b0b; 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+
+/* ===================== NAVBAR ===================== */
+.navbar { 
+    background: rgba(30, 30, 30, 0.95); 
+    backdrop-filter: blur(20px); 
+    border-bottom: 1px solid #333; 
+    padding: 0 2rem; 
+    position: relative; 
+    z-index: 100; 
+}
+
+.nav-container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    height: 70px; 
+}
+
+.nav-brand { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+}
+
+.nav-logo { 
+    width: 40px; 
+    height: 40px; 
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8); 
+    border-radius: 8px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 18px; 
+    font-weight: bold; 
+    color: white; 
+}
+
+.nav-title { 
+    font-size: 1.4rem; 
+    font-weight: 700; 
+    color: #fff; 
+}
+
+.nav-links { 
+    display: flex; 
+    align-items: center; 
+    gap: 2rem; 
+}
+
+.nav-link { 
+    color: #999; 
+    text-decoration: none; 
+    font-weight: 500; 
+    transition: color 0.3s ease; 
+    position: relative; 
+}
+
+.nav-link:hover { 
+    color: #3b82f6; 
+}
+
+.nav-link.active::after { 
+    content: ''; 
+    position: absolute; 
+    bottom: -8px; 
+    left: 0; 
+    right: 0; 
+    height: 2px; 
+    background: #3b82f6; 
+    border-radius: 2px; 
+}
+
+
+/* ===================== NAV STATUS ===================== */
+.nav-status { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    padding: 8px 16px; 
+    background: rgba(34, 197, 94, 0.1); 
+    border: 1px solid rgba(34, 197, 94, 0.2); 
+    border-radius: 20px; 
+    font-size: 0.85rem; 
+    font-weight: 500; 
+}
+
+.status-dot { 
+    width: 8px; 
+    height: 8px; 
+    border-radius: 50%; 
+    background: #22c55e; 
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.4); 
+    animation: pulse 2s infinite; 
+}
+
+@keyframes pulse { 
+    0%, 100% { opacity: 1; } 
+    50% { opacity: 0.5; } 
+}
+
+
+/* ===================== MAIN CONTAINER ===================== */
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 40px 20px; 
+}
+
+
+/* ===================== CONTROLS SECTION ===================== */
+.controls { 
+    text-align: center; 
+    margin-bottom: 30px; 
+}
+
+
+/* ===================== BUTTONS ===================== */
+.btn { 
+    background: linear-gradient(135deg, #3b82f6,  #2dd81d); 
+    color: white; 
+    padding: 12px 24px; 
+    border: none; 
+    border-radius: 8px; 
+    font-size: 14px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+    margin: 5px; 
+}
+
+.btn:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4); 
+}
+
+.btn:disabled { 
+    opacity: 0.6; 
+    cursor: not-allowed; 
+    transform: none; 
+}
+
+
+/* ===================== UTILITIES ===================== */
+.hidden { 
+    display: none; 
+}
+
+
+/* ===================== TOKEN DISPLAY ===================== */
+.token-display { 
+    background: rgba(192, 249, 192, 0.959); 
+    border: 1px solid rgba(246, 240, 59, 0.789); 
+    color: #3b82f6; 
+    padding: 20px; 
+    border-radius: 12px; 
+    margin: 20px 0; 
+    font-size: 24px; 
+    font-weight: bold; 
+    text-align: center; 
+}
+
+
+/* ===================== JOIN SECTION ===================== */
+.join-section { 
+    background: rgba(192, 249, 192, 0.959); 
+     border: 2px dashed #100f0f; border-radius: 12px; padding: 40px 20px; margin: 14px 0;
+    padding: 30px; 
+    border-radius: 16px; 
+    margin: 20px 0; 
+    text-align: center; 
+}
+
+.join-section h3 { 
+    margin-bottom: 20px; 
+    color: #f9f5f5; 
+}
+
+
+/* ===================== INPUT FIELDS ===================== */
+input { 
+    padding: 12px; 
+    margin: 10px; 
+    border: 1px solid #555; 
+    border: 1px solid ; 
+    border-radius: 8px; 
+    background: linear-gradient(135deg, #3b82f6,  #2dd81d);
+    color: white; 
+    font-size: 16px; 
+    width: 200px; 
+    text-align: center; 
+}
+
+
+/* ===================== STATUS MESSAGE ready to join ===================== */
+#status { 
+    margin: 20px 0; 
+    padding: 15px; 
+    background: rgba(192, 249, 192, 0.959);
+     border: 2px dashed #100f0f; border-radius: 12px; padding: 40px 20px; margin: 14px 0;
+    border-radius: 8px; 
+    text-align: center; 
+}
+
+.connected { 
+    background: #28a745; 
+}
+
+.error { 
+    background: #dc3545; 
+}
+
+.warning { 
+    background: #ffc107; 
+    color: #000; 
+}
+
+
+/* ===================== VIDEO SECTION ===================== */
+.video-container { 
+    display: flex; 
+    gap: 20px; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    margin-top: 30px; 
+}
+
+.video-box { 
+    text-align: center; 
+}
+
+.video-box h3 { 
+    margin-bottom: 10px; 
+    color: #060606; 
+}
+
+#localVideo, 
+#remoteVideo { 
+    width: 100%; 
+    max-width: 400px; 
+    background: rgba(192, 249, 192, 0.959);
+     border: 2px dashed #100f0f; border-radius: 12px; padding: 40px 20px; margin: 14px 0;
+    border-radius: 8px; 
+    cursor: pointer; 
+}
+
+
+/* ===================== FULLSCREEN ===================== */
+.fullscreen-overlay { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    background: rgba(7, 7, 7, 0.95); 
+    z-index: 1000; 
+    display: none; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.fullscreen-video { 
+    max-width: 95vw; 
+    max-height: 95vh; 
+    border-radius: 8px; 
+}
+
+.close-fullscreen { 
+    position: absolute; 
+    top: 20px; 
+    right: 20px; 
+    background: #007bff; 
+    border: none; 
+    color: rgb(254, 251, 251); 
+    padding: 10px 15px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+}
+
+
+/* ===================== SECURITY WARNING ===================== */
+.security-warning { 
+    background: rgba(255, 193, 7, 0.1); 
+    border: 1px solid rgba(255, 193, 7, 0.3); 
+    color: #ffc107; 
+    padding: 20px; 
+    border-radius: 12px; 
+    margin: 20px 0; 
+    text-align: center; 
+}
+
+.security-warning h3 { 
+    margin-bottom: 10px; 
+    color: #ffc107; 
+}
+
+.security-warning p { 
+    margin-bottom: 15px; 
+}
+
+.security-warning strong { 
+    color: #fff; 
+}
+
+
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="nav-logo">SS</div>
+                <div class="nav-title">SecureShare Pro</div>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Transfer</a>
+                <a href="/screensharing" class="nav-link active">Screen Sharing</a>
+                <a href="#" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link">Analytics</a>
+                <a href="#" class="nav-link">Settings</a>
+            </div>
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-bottom: 30px; font-size: 2.5rem;">Screen Share</h1>
+        
+        <!-- Security Warning for HTTP -->
+        <div id="securityWarning" class="security-warning hidden">
+            <h3>⚠️ Security Warning</h3>
+            <p>Screen sharing requires HTTPS for security. You're currently on HTTP.</p>
+            <p><strong>Solutions:</strong></p>
+            <p>1. Access via HTTPS: <strong>https://your-domain.com</strong></p>
+            <p>2. Use localhost: <strong>https://localhost</strong></p>
+            <p>3. Enable HTTPS on your server</p>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn">Start Sharing</button>
+            <button id="stopBtn" class="btn hidden">Stop Sharing</button>
+        </div>
+
+        <div id="tokenDisplay" class="token-display hidden">
+            <div>Share this token with viewers:</div>
+            <div id="tokenValue" style="margin-top: 10px;"></div>
+            <button id="copyTokenBtn" class="btn" style="margin-top: 10px;">Copy Token</button>
+        </div>
+
+        <div class="join-section">
+            <h3>Join a Session</h3>
+            <input type="text" id="tokenInput" placeholder="Enter token here">
+            <button id="joinBtn" class="btn">Join Session</button>
+        </div>
+
+        <div id="status">Ready to share or join</div>
+
+        <div class="video-container">
+            <div class="video-box">
+                <h3>Your Screen</h3>
+                <video id="localVideo" autoplay muted></video>
+            </div>
+            <div class="video-box">
+                <h3>Remote Screen</h3>
+                <video id="remoteVideo" autoplay></video>
+            </div>
+        </div>
+
+        <div id="fullscreenOverlay" class="fullscreen-overlay">
+            <button class="close-fullscreen" id="closeFullscreen">✕</button>
+            <video id="fullscreenVideo" class="fullscreen-video" autoplay></video>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const localVideo = document.getElementById('localVideo');
+        const remoteVideo = document.getElementById('remoteVideo');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const joinBtn = document.getElementById('joinBtn');
+        const tokenInput = document.getElementById('tokenInput');
+        const tokenDisplay = document.getElementById('tokenDisplay');
+        const tokenValue = document.getElementById('tokenValue');
+        const copyTokenBtn = document.getElementById('copyTokenBtn');
+        const status = document.getElementById('status');
+        const fullscreenOverlay = document.getElementById('fullscreenOverlay');
+        const fullscreenVideo = document.getElementById('fullscreenVideo');
+        const closeFullscreen = document.getElementById('closeFullscreen');
+        const securityWarning = document.getElementById('securityWarning');
+
+        let localStream = null;
+        let peerConnection = null;
+        let isSharing = false;
+        let currentToken = null;
+        let isViewer = false;
+
+        const config = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+
+        // Check if screen sharing is supported
+        function isScreenSharingSupported() {
+            // Check if we're in a secure context
+            if (!window.isSecureContext) {
+                console.error('Screen sharing requires HTTPS');
+                return false;
+            }
+
+            // Check if navigator.mediaDevices exists
+            if (!navigator.mediaDevices) {
+                console.error('navigator.mediaDevices is not available');
+                return false;
+            }
+
+            // Check if getDisplayMedia is available
+            if (!navigator.mediaDevices.getDisplayMedia) {
+                console.error('getDisplayMedia is not available');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Initialize the application
+        function init() {
+            if (!isScreenSharingSupported()) {
+                // Show security warning
+                securityWarning.classList.remove('hidden');
+                
+                // Disable screen sharing functionality
+                startBtn.disabled = true;
+                startBtn.textContent = 'HTTPS Required';
+                
+                updateStatus('Screen sharing requires HTTPS. Please use a secure connection.', 'warning');
+                
+                // Show specific error message
+                if (!window.isSecureContext) {
+                    updateStatus('❌ Insecure context detected. Screen sharing requires HTTPS.', 'error');
+                } else if (!navigator.mediaDevices) {
+                    updateStatus('❌ MediaDevices API not available in this browser.', 'error');
+                } else if (!navigator.mediaDevices.getDisplayMedia) {
+                    updateStatus('❌ Screen sharing not supported in this browser.', 'error');
+                }
+                
+                return;
+            }
+
+            // If supported, hide warning and enable functionality
+            securityWarning.classList.add('hidden');
+            startBtn.disabled = false;
+            updateStatus('Ready to share or join', 'connected');
+        }
+
+        function updateStatus(message, type = '') {
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        socket.on('connect', () => updateStatus('Connected to server', 'connected'));
+        socket.on('disconnect', () => updateStatus('Disconnected from server', 'error'));
+
+        socket.on('token-created', (data) => {
+            currentToken = data.token;
+            tokenValue.textContent = currentToken;
+            tokenDisplay.classList.remove('hidden');
+            updateStatus(`Screen sharing started. Token: ${currentToken}`, 'connected');
+        });
+
+        socket.on('message', async (data) => {
+            switch(data.type) {
+                case 'offer':
+                    await handleOffer(data.offer);
+                    break;
+                case 'answer':
+                    await handleAnswer(data.answer);
+                    break;
+                case 'ice-candidate':
+                    await handleIceCandidate(data.candidate);
+                    break;
+                case 'peer-disconnected':
+                    updateStatus('Peer disconnected', 'error');
+                    remoteVideo.srcObject = null;
+                    break;
+                case 'invalid-token':
+                    updateStatus('Invalid token', 'error');
+                    break;
+            }
+        });
+
+        socket.on('viewer-joined', async () => {
+            if (isSharing && localStream) {
+                peerConnection = new RTCPeerConnection(config);
+                
+                peerConnection.onicecandidate = (event) => {
+                    if (event.candidate) {
+                        socket.emit('message', { type: 'ice-candidate', candidate: event.candidate });
+                    }
+                };
+
+                localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+
+                const offer = await peerConnection.createOffer();
+                await peerConnection.setLocalDescription(offer);
+                socket.emit('message', { type: 'offer', offer: offer });
+                updateStatus('Viewer connected!', 'connected');
+            }
+        });
+
+        async function startSharing() {
+            if (!isScreenSharingSupported()) {
+                updateStatus('Screen sharing not supported. Please use HTTPS.', 'error');
+                return;
+            }
+
+            try {
+                updateStatus('Requesting screen sharing permission...', 'connected');
+                
+                // Request screen sharing with proper error handling
+                localStream = await navigator.mediaDevices.getDisplayMedia({ 
+                    video: {
+                        cursor: 'always',
+                        resizeMode: 'crop-and-scale'
+                    }, 
+                    audio: true 
+                });
+                
+                localVideo.srcObject = localStream;
+                isSharing = true;
+                startBtn.classList.add('hidden');
+                stopBtn.classList.remove('hidden');
+                updateStatus('Starting screen share...', 'connected');
+                
+                // Handle stream ended event (user stops sharing)
+                localStream.getVideoTracks()[0].addEventListener('ended', () => {
+                    stopSharing();
+                });
+                
+                socket.emit('start-sharing');
+            } catch (error) {
+                console.error('Error starting screen sharing:', error);
+                
+                // Handle specific error types
+                if (error.name === 'NotAllowedError') {
+                    updateStatus('Screen sharing permission denied by user', 'error');
+                } else if (error.name === 'NotFoundError') {
+                    updateStatus('No screen sharing source available', 'error');
+                } else if (error.name === 'NotSupportedError') {
+                    updateStatus('Screen sharing not supported in this browser', 'error');
+                } else if (error.name === 'SecurityError') {
+                    updateStatus('Security error: Screen sharing requires HTTPS', 'error');
+                } else {
+                    updateStatus('Error: ' + error.message, 'error');
+                }
+            }
+        }
+
+        function stopSharing() {
+            if (localStream) {
+                localStream.getTracks().forEach(track => track.stop());
+                localStream = null;
+            }
+            localVideo.srcObject = null;
+            isSharing = false;
+            startBtn.classList.remove('hidden');
+            stopBtn.classList.add('hidden');
+            tokenDisplay.classList.add('hidden');
+            if (peerConnection) {
+                peerConnection.close();
+                peerConnection = null;
+            }
+            updateStatus('Screen sharing stopped');
+            socket.emit('stop-sharing');
+        }
+
+        async function joinSession() {
+            const token = tokenInput.value.trim();
+            if (!token) {
+                updateStatus('Please enter a token', 'error');
+                return;
+            }
+
+            try {
+                peerConnection = new RTCPeerConnection(config);
+                
+                peerConnection.onicecandidate = (event) => {
+                    if (event.candidate) {
+                        socket.emit('message', { type: 'ice-candidate', candidate: event.candidate });
+                    }
+                };
+
+                peerConnection.ontrack = (event) => {
+                    remoteVideo.srcObject = event.streams[0];
+                    updateStatus('Connected! Viewing shared screen', 'connected');
+                };
+
+                peerConnection.onconnectionstatechange = () => {
+                    console.log('Connection state:', peerConnection.connectionState);
+                    if (peerConnection.connectionState === 'failed') {
+                        updateStatus('Connection failed', 'error');
+                    }
+                };
+
+                isViewer = true;
+                socket.emit('join-session', { token: token });
+                updateStatus('Joining session...', 'connected');
+            } catch (error) {
+                console.error('Error joining session:', error);
+                updateStatus('Error: ' + error.message, 'error');
+            }
+        }
+
+        async function handleOffer(offer) {
+            if (!peerConnection) return;
+            try {
+                await peerConnection.setRemoteDescription(offer);
+                const answer = await peerConnection.createAnswer();
+                await peerConnection.setLocalDescription(answer);
+                socket.emit('message', { type: 'answer', answer: answer });
+            } catch (error) {
+                console.error('Error handling offer:', error);
+                updateStatus('Error handling connection offer', 'error');
+            }
+        }
+
+        async function handleAnswer(answer) {
+            if (!peerConnection) return;
+            try {
+                await peerConnection.setRemoteDescription(answer);
+            } catch (error) {
+                console.error('Error handling answer:', error);
+                updateStatus('Error handling connection answer', 'error');
+            }
+        }
+
+        async function handleIceCandidate(candidate) {
+            if (!peerConnection) return;
+            try {
+                await peerConnection.addIceCandidate(candidate);
+            } catch (error) {
+                console.error('Error handling ICE candidate:', error);
+            }
+        }
+
+        function copyToken() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(currentToken).then(() => {
+                    copyTokenBtn.textContent = 'Copied!';
+                    setTimeout(() => copyTokenBtn.textContent = 'Copy Token', 2000);
+                }).catch(() => {
+                    // Fallback for older browsers
+                    fallbackCopyTextToClipboard(currentToken);
+                });
+            } else {
+                fallbackCopyTextToClipboard(currentToken);
+            }
+        }
+
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                copyTokenBtn.textContent = 'Copied!';
+                setTimeout(() => copyTokenBtn.textContent = 'Copy Token', 2000);
+            } catch (err) {
+                console.error('Fallback: Could not copy text: ', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function openFullscreen() {
+            if (remoteVideo.srcObject) {
+                fullscreenVideo.srcObject = remoteVideo.srcObject;
+                fullscreenOverlay.style.display = 'flex';
+            }
+        }
+
+        function closeFullscreenMode() {
+            fullscreenOverlay.style.display = 'none';
+            fullscreenVideo.srcObject = null;
+        }
+
+        // Event listeners
+        startBtn.onclick = startSharing;
+        stopBtn.onclick = stopSharing;
+        joinBtn.onclick = joinSession;
+        copyTokenBtn.onclick = copyToken;
+        remoteVideo.onclick = openFullscreen;
+        closeFullscreen.onclick = closeFullscreenMode;
+        tokenInput.onkeypress = (e) => { if (e.key === 'Enter') joinSession(); };
+        document.onkeydown = (e) => { if (e.key === 'Escape') closeFullscreenMode(); };
+
+        // Initialize the application
+        init();
+    </script>
+</body>
+</html>
